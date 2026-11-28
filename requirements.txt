@@ -1,8 +1,8 @@
-aiogram==3.13.1
-fastapi==0.115.0
-uvicorn==0.30.6
-google-genai==0.8.0
-python-docx==1.1.2
-python-pptx==1.0.2
-fpdf2==2.8.1
-python-dotenv==1.0.1
+aiogram
+fastapi
+uvicorn
+google-genai
+python-docx
+python-pptx
+fpdf2
+python-dotenv
