@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MED STUDENT AI</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #eef4fb;
+      margin: 0;
+      padding: 14px;
+      color: #162846;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 4px 14px rgba(15, 76, 129, 0.08);
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 20px;
+      text-align: center;
+      color: #0f4c81;
+    }
+    .subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #556987;
+      margin: 6px 0 0 0;
+    }
+    h3 {
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      color: #0f4c81;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 6px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .service-btn {
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      background: #f8fafc;
+      color: #162846;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: left;
+    }
+    .service-btn.active {
+      background: #0f4c81;
+      color: #ffffff;
+      border-color: #0f4c81;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 13px;
+      margin-top: 11px;
+      margin-bottom: 5px;
+    }
+    select, input, textarea {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 14px;
+      box-sizing: border-box;
+      background: #ffffff;
+      font-family: inherit;
+    }
+    textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+    .checkbox-row {
+      display: flex;
+      gap: 14px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: normal;
+      margin: 0;
+    }
+    .checkbox-item input {
+      width: auto;
+    }
+    .primary-btn {
+      width: 100%;
+      margin-top: 16px;
+      padding: 13px;
+      background: #0f4c81;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .primary-btn:hover {
+      background: #09355c;
+    }
+    #status {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      color: #0f4c81;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h2>MED STUDENT AI</h2>
+      <p class="subtitle">Talabalar uchun hujjatlar yordamchisi</p>
+    </div>
+
+    <div class="card">
+      <h3>1. Asosiy xizmatlar</h3>
+      <div class="grid" id="mainServices">
+        <button type="button" class="service-btn active" data-service="Referat">Referat</button>
+        <button type="button" class="service-btn" data-service="Mustaqil ish">Mustaqil ish</button>
+        <button type="button" class="service-btn" data-service="Prezentatsiya">Prezentatsiya</button>
+        <button type="button" class="service-btn" data-service="Konspekt">Konspekt</button>
+        <button type="button" class="service-btn" data-service="Word / PDF">Word / PDF</button>
+        <button type="button" class="service-btn" data-service="Tarjima">Tarjima</button>
+        <button type="button" class="service-btn" data-service="Matn tahriri">Matn tahriri</button>
+        <button type="button" class="service-btn" data-service="Jadval">Jadval</button>
+        <button type="button" class="service-btn" data-service="Kurs ishi">Kurs ishi</button>
+        <button type="button" class="service-btn" data-service="Xulosa va manbalar">Xulosa va manbalar</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. PDF va Word xizmatlari</h3>
+      <label for="fileTool">Qo'shimcha hujjat amali (ixtiyoriy)</label>
+      <select id="fileTool">
+        <option value="">-- Asosiy xizmatni ishlatish --</option>
+        <option value="Word yaratish">Word yaratish</option>
+        <option value="PDF yaratish">PDF yaratish</option>
+        <option value="PDF -> Word">PDF -> Word</option>
+        <option value="Word -> PDF">Word -> PDF</option>
+        <option value="PDF birlashtirish">PDF birlashtirish</option>
+        <option value="PDF sahifalarini ajratish">PDF sahifalarini ajratish</option>
+        <option value="Rasm -> PDF">Rasm -> PDF</option>
+        <option value="Rasm -> Word">Rasm -> Word</option>
+        <option value="PDF matnini olish">PDF matnini olish</option>
+        <option value="Hujjatni formatlash">Hujjatni formatlash</option>
+        <option value="Sahifa raqamlash">Sahifa raqamlash</option>
+        <option value="Mundarija yaratish">Mundarija yaratish</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <h3>3. Parametrlar va mavzu</h3>
+
+      <label for="topic">Mavzu yoki matn</label>
+      <input id="topic" type="text" placeholder="Masalan: Miokard infarkti" />
+
+      <label for="extraNotes">Qo'shimcha izoh / Tarjima yoki tahrir matni</label>
+      <textarea id="extraNotes" placeholder="Masalan: 5 bet, o'zbek tilida, rasmlar va jadvallar bilan..."></textarea>
+
+      <label for="pages">Sahifa / Slayd soni</label>
+      <select id="pages">
+        <option value="5">5 bet / slayd</option>
+        <option value="10" selected>10 bet / slayd</option>
+        <option value="15">15 bet / slayd</option>
+        <option value="20">20 bet / slayd</option>
+        <option value="30">30 slayd</option>
+      </select>
+
+      <label for="lang">Til</label>
+      <select id="lang">
+        <option value="O'zbek tili">O'zbek tili</option>
+        <option value="Rus tili">Rus tili</option>
+        <option value="Ingliz tili">Ingliz tili</option>
+      </select>
+
+      <label for="format">Fayl formati</label>
+      <select id="format">
+        <option value="DOCX">DOCX (Word)</option>
+        <option value="PDF">PDF</option>
+        <option value="PPTX">PPTX (PowerPoint)</option>
+      </select>
+
+      <div class="checkbox-row">
+        <label class="checkbox-item">
+          <input type="checkbox" id="includeImages" checked />
+          <span>Rasmlar qo'shish</span>
+        </label>
+        <label class="checkbox-item">
+          <input type="checkbox" id="includeTables" checked />
+          <span>Jadvallar qo'shish</span>
+        </label>
+      </div>
+
+      <button type="button" class="primary-btn" onclick="sendRequest()">Hujjat tayyorlash</button>
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand();
+
+    let selectedService = "Referat";
+
+    document.querySelectorAll(".service-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".service-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedService = btn.dataset.service;
+      });
+    });
+
+    function sendRequest() {
+      const fileTool = document.getElementById("fileTool").value;
+      const topic = document.getElementById("topic").value.trim();
+      const extraNotes = document.getElementById("extraNotes").value.trim();
+      const pages = Number(document.getElementById("pages").value);
+      const lang = document.getElementById("lang").value;
+      const format = document.getElementById("format").value;
+      const includeImages = document.getElementById("includeImages").checked;
+      const includeTables = document.getElementById("includeTables").checked;
+      const statusEl = document.getElementById("status");
+
+      if (!topic && !extraNotes && !fileTool) {
+        statusEl.textContent = "Iltimos, mavzu, matn yoki amal kiriting!";
+        return;
+      }
+
+      const payload = {
+        service: selectedService,
+        file_tool: fileTool || null,
+        topic: topic,
+        extra_notes: extraNotes,
+        pages: pages,
+        language: lang,
+        format: format,
+        include_images: includeImages,
+        include_tables: includeTables
+      };
+
+      tg.sendData(JSON.stringify(payload));
+      statusEl.textContent = "So'rov botga yuborildi...";
+    }
+  </script>
+</body>
+</html>
